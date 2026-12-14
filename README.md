@@ -99,6 +99,11 @@ its views.
 **`/yt-viral` reads, it does not scrape.** Public listings only. It never logs in as you and never
 touches your credentials.
 
+**Non-Latin scripts are counted, not understood.** The tools count Arabic-script (and other
+non-Latin) words correctly for length, brevity, duplication and retakes. The word lists behind
+ADDRESS, STAKES, CURIOSITY, filler and vague-word checks are still English only, so a Darija or
+Arabic hook scores the neutral baseline on those three properties instead of being judged on them.
+
 **Tags barely matter** and this pack says so instead of selling you a tag generator.
 
 **Nothing invents a number.** If a skill wants a figure it does not have, it asks you for it or

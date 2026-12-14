@@ -38,7 +38,7 @@ def load(path):
             cur[2].append(line.strip())
     return [(a, b, " ".join(t)) for a, b, t in cues if t]
 
-def norm(t): return re.sub(r"[^a-z ]", "", t.lower()).split()
+def norm(t): return re.sub(r"[^\w ]|[\d_]", "", t.lower()).split()
 
 def main():
     a = sys.argv[1:]

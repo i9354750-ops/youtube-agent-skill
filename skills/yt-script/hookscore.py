@@ -28,7 +28,8 @@ YOU = re.compile(r"\b(you|your|you're|youre|yourself)\b", re.I)
 STAKE = re.compile(r"\b(lose|lost|wasting|waste|quit|fail|broke|cost|risk|before|stop|never|die|dying|dead)\b", re.I)
 CURIOSITY = re.compile(r"\b(why|how|what|which|until|before|but|nobody|almost|except|reason|actually)\b", re.I)
 
-def words(t): return re.findall(r"[a-z0-9'%$.]+", t.lower())
+# \w, not a-z: a hook in Arabic script (or any non-Latin script) is words too, not zero of them.
+def words(t): return re.findall(r"[\w'%$.]+", t.lower())
 
 def specificity(t):
     w = words(t)
@@ -52,7 +53,7 @@ def stakes(t):
 
 def curiosity(t):
     n = len(CURIOSITY.findall(t))
-    q = 18 if t.strip().endswith("?") else 0
+    q = 18 if t.strip().endswith(("?", "؟")) else 0
     # a hook that resolves itself has no gap left
     closed = -18 if re.search(r"\b(because|so that|which means)\b", t, re.I) else 0
     return max(0, min(100, 24 + n * 17 + q + closed))
