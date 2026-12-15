@@ -20,7 +20,15 @@ VAGUE = {"amazing","incredible","insane","crazy","huge","massive","ultimate","be
 STOP = {"the","a","an","of","for","to","in","on","and","or","is","are","with","your","you","my","i",
         "this","that","it","how","what","why"}
 
-def words(t): return re.findall(r"[a-z0-9']+", t.lower())
+# \w, not a-z: Arabic-script titles must count as words, or every one reads as "all filler".
+# Darija (Arabic script and arabizi): filler that should not lead a title, and empty superlatives.
+STOP |= {"ديال", "في", "ف", "على", "من", "و", "اللي", "هاد", "هادا", "هادي", "واحد", "شي", "مع",
+         "dyal", "dial", "f", "fi", "3la", "mn", "men", "w", "li", "lli", "had", "hada", "hadi", "chi",
+         "m3a"}
+VAGUE |= {"خطير", "واعر", "رائع", "أحسن", "احسن", "كلشي", "khatir", "wa3r", "wa3er", "ra2i3",
+          "a7san", "kolchi"}
+
+def words(t): return re.findall(r"[\w']+", t.lower())
 
 def check(title, thumb=None):
     t = title.strip()
@@ -40,7 +48,7 @@ def check(title, thumb=None):
     nums = re.findall(r"\d[\d,.]*%?", t)
     if nums: good.append(f"carries a concrete figure ({', '.join(nums[:3])})")
     else: issues.append(("no-number", "no number, date or name - the most reliable single fix"))
-    if t.endswith("?"): good.append("open question in the title")
+    if t.endswith(("?", "؟")): good.append("open question in the title")
     front = [w for w in words(t)[:3] if w not in STOP]
     if not front: issues.append(("front-load", "the first three words are all filler - move the subject forward"))
     if thumb:

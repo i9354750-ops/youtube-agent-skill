@@ -18,7 +18,10 @@
    "match": [
     "\\b\\d+(\\.\\d+)?\\s?%",
     "\\b\\d+ (out of|in) \\d+\\b",
-    "\\b\\d{2,}(,\\d{3})+\\b"
+    "\\b\\d{2,}(,\\d{3})+\\b",
+    "\\b\\d+ (من|mn|men) \\d+\\b",
+    "\\d+\\s?(فالمية|في المية|ف المية)",
+    "\\b\\d+ ?f ?(lmya|lmia|lmiya)\\b"
    ]
   },
   {
@@ -30,7 +33,13 @@
    "match": [
     "\\bthis (channel|guy|creator|account)\\b",
     "\\bwent from .* to\\b",
-    "\\bin (a|one|two|three|\\d+) (week|month|year)s?\\b"
+    "\\bin (a|one|two|three|\\d+) (week|month|year)s?\\b",
+    "هاد (القناة|اليوتيوبر|السيد|الدري|البنت)",
+    "\\bhad (lchaine|youtuber|sid|drri|lbent)\\b",
+    "من \\d+ (ل|حتى) \\d+",
+    "\\b(mn|men) \\d+ (l|7ta) \\d+\\b",
+    "ف(ي)? ?\\d+ (شهور|سيمانات|أيام|ايام|يام)",
+    "\\bf \\d+ (chhour|chhor|simanat|iyam|yam)\\b"
    ]
   },
   {
@@ -42,7 +51,11 @@
    "match": [
     "\\byou('re| are) (probably |still )?(doing|making)\\b",
     "\\bthe (mistake|reason) (everyone|most people|nobody)\\b",
-    "\\bstop (doing )?\\b"
+    "\\bstop (doing )?\\b",
+    "(الغلطة|الغلط) اللي",
+    "\\b(l?ghalta|lghlat) (li|lli)\\b",
+    "كتدير(ها|و)? (غلطة|الغلط)",
+    "\\bkatdir(ha|o)? (ghalta|lghlat)\\b"
    ]
   },
   {
@@ -54,7 +67,13 @@
    "match": [
     "\\beveryone (says|thinks|tells you)\\b",
     "\\bis (actually )?wrong\\b",
-    "\\bnobody (tells|talks about)\\b"
+    "\\bnobody (tells|talks about)\\b",
+    "(كلشي|كاع الناس|ڭاع الناس) (كيقول|كيقولو|كيڭول|كيڭولو)",
+    "\\b(kolchi|ga3 nas|ga3 ennas) (kay9oul|kay9olo|kaygoul|kaygolo)\\b",
+    "(غالط|ماشي صحيح)",
+    "\\b(ghalet|machi s7i7)\\b",
+    "حتى واحد ما",
+    "\\b7ta wa7ed ma\\b"
    ]
   },
   {
@@ -66,7 +85,9 @@
    "match": [
     "\\bI('m| am) going to show you\\b",
     "\\bhere('s| is) (the|exactly)\\b",
-    "\\bon screen\\b"
+    "\\bon screen\\b",
+    "(غادي|غا) (نوريك|نوريكم)",
+    "\\b(ghadi|gha) (nwrik|nwerik|nwrikom|nwerikom)\\b"
    ]
   },
   {
@@ -77,7 +98,10 @@
    "fails_when": "Superlatives are cheap. Earn it by naming what it beat.",
    "match": [
     "\\bthe (best|worst|fastest|easiest|only)\\b",
-    "\\bnumber one\\b"
+    "\\bnumber one\\b",
+    "(أحسن|احسن|أسرع|اسرع|أسهل|اسهل|الوحيد|الوحيدة)",
+    "\\b(a7san|asra3|ashal|lwa7id|lwa7ida)\\b",
+    "(رقم واحد|\\bra9m wa7ed\\b)"
    ]
   },
   {
@@ -89,7 +113,11 @@
    "match": [
     "\\bin (the next )?\\d+ (seconds|minutes|hours)\\b",
     "\\bby the end of this video\\b",
-    "\\bunder \\d+\\b"
+    "\\bunder \\d+\\b",
+    "ف(ي)? ?\\d+ (ثواني|دقايق|دقيقة|سوايع)",
+    "\\bf \\d+ (tawani|d9i9a|d9aye9|d9ay9|swaye3)\\b",
+    "(فالأخير|فالاخير|فاخر) ديال",
+    "\\bf (lekher|lakher|l5er) dyal\\b"
    ]
   },
   {
@@ -101,7 +129,13 @@
    "match": [
     "\\bI (tried|spent|tested|let|gave)\\b",
     "\\bfor \\d+ (days|weeks|months)\\b",
-    "\\bso you don'?t have to\\b"
+    "\\bso you don'?t have to\\b",
+    "(جربت|صرفت|عطيت راسي)",
+    "\\b(jrrbt|jarrabt|jerrebt|sreft|srft)\\b",
+    "لمدة \\d+",
+    "\\b(l ?modda|l ?mouddat) \\d+\\b",
+    "باش ما (تحتاجش|تجربهاش)",
+    "\\bbach ma t7tajch\\b"
    ]
   },
   {
@@ -112,7 +146,10 @@
    "fails_when": "Must be the viewer's question, not yours. Pull it from your own comments.",
    "match": [
     "^(why|how|what|when|should|can|do|does|is)\\b",
-    "\\?\\s*$"
+    "\\?\\s*$",
+    "^(علاش|كيفاش|شنو|أشنو|اشنو|واش|فين|شحال)",
+    "^(3lach|3lash|kifach|kifash|chno|achno|wach|ch7al)\\b",
+    "؟\\s*$"
    ]
   },
   {
@@ -124,7 +161,11 @@
    "match": [
     "\\bbefore\\b.*\\bafter\\b",
     "\\bthis was\\b.*\\bthis is\\b",
-    "\\bused to\\b"
+    "\\bused to\\b",
+    "قبل.*(دابا|من بعد|من بعد)",
+    "\\b9bel\\b.*\\b(daba|mn b3d|men ba3d)\\b",
+    "(^|\\s)كنت\\s",
+    "\\b(kont|kount|knt)\\b"
    ]
   },
   {
@@ -137,7 +178,9 @@
     "\\b(broke|break|breaking) (it )?down\\b",
     "\\bteardown\\b",
     "\\banalys(ed|ed|is|e)\\b",
-    "\\bI pulled\\b"
+    "\\bI pulled\\b",
+    "(فككت|حللت|تحليل|نفكك|نحلل)",
+    "\\b(t7lil|n7ll|n7allel|7allelt|fekkekt|nfekkek)\\b"
    ]
   },
   {
@@ -149,7 +192,9 @@
    "match": [
     "\\b\\w+ (plus|\\+) \\w+\\b",
     "\\bcombine\\b",
-    "\\btogether\\b"
+    "\\btogether\\b",
+    "(نجمع|جمعت|جمع بين)",
+    "\\b(njm3|njma3|jma3t|jm3t)\\b"
    ]
   },
   {
@@ -162,7 +207,12 @@
     "\\bdo not\\b",
     "\\bdon'?t (upload|post|publish|start)\\b",
     "\\bbefore you\\b",
-    "\\bstop\\b"
+    "\\bstop\\b",
+    "(^|\\s)ما ت\\w+ش\\b",
+    "\\bma t\\w+ch\\b",
+    "قبل ما ت",
+    "\\b9bel ma t\\w+",
+    "(رد بالك|\\bredd? bal(e)?k\\b)"
    ]
   },
   {
@@ -173,7 +223,9 @@
    "fails_when": "The count must be exact and every item must be different in kind.",
    "match": [
     "^\\d+ \\w+",
-    "\\b(here are|these are) \\d+\\b"
+    "\\b(here are|these are) \\d+\\b",
+    "(هادو|هاهوما|ها) \\d+",
+    "\\b(hado|hahoma) \\d+\\b"
    ]
   },
   {
@@ -186,7 +238,11 @@
     "\\bthis is (the|my)\\b",
     "\\bscreenshot\\b",
     "\\bproof\\b",
-    "\\breceipts?\\b"
+    "\\breceipts?\\b",
+    "هادي (ديالي|هي ال)",
+    "\\b(hadi|hada) (dyali|dyal)\\b",
+    "(الدليل|سكرين|سكرينشوت)",
+    "\\b(ddlil|dlil|skrin)\\b"
    ]
   },
   {
@@ -198,7 +254,9 @@
    "match": [
     "\\b(nobody|almost nobody|most people) (knows?|opens?|uses?)\\b",
     "\\bhidden\\b",
-    "\\bburied\\b"
+    "\\bburied\\b",
+    "(قليل اللي كيعرف|مخبي|مخبية|مدفون)",
+    "\\b(m5bi|mkhabbi|mkhbi|mkhbya|9lil li kay3ref)\\b"
    ]
   },
   {
@@ -211,7 +269,9 @@
     "\\bwithout\\b",
     "\\bnever\\b",
     "\\bin one\\b",
-    "\\bzero\\b"
+    "\\bzero\\b",
+    "(^|\\s)(بلا|بدون|عمري|عمرو|زيرو|صفر)\\s",
+    "\\b(bla|bdoun|bdon|3omri|3omro)\\b"
    ]
   },
   {
@@ -224,7 +284,10 @@
     "\\bvs\\.?\\b",
     "\\bversus\\b",
     "\\bwhich (one )?(is|wins)\\b",
-    "\\bsame .* (three|two) ways\\b"
+    "\\bsame .* (three|two) ways\\b",
+    "(شمن|شكون) (واحد|فيهم)",
+    "\\b(chmen|chkoun) (wa7ed|fihom)\\b",
+    "(^|\\s)ضد\\s"
    ]
   },
   {
@@ -236,7 +299,9 @@
    "match": [
     "\\bevery (video|post) .* starts\\b",
     "\\bit all (starts|started)\\b",
-    "\\bthe (real )?reason\\b"
+    "\\bthe (real )?reason\\b",
+    "(السبب|كلشي بدا)",
+    "\\b(ssabab|sabab|ssbab|kolchi bda)\\b"
    ]
   },
   {
@@ -249,7 +314,11 @@
     "\\b(this|next) (week|month|year)\\b",
     "\\bis changing\\b",
     "\\bno longer\\b",
-    "\\bas of\\b"
+    "\\bas of\\b",
+    "(هاد|ف) ?(السيمانة|الشهر|العام)",
+    "\\b(had|f) (simana|ssimana|chhar|cchhar|l3am)\\b",
+    "(ما بقاش|غيتبدل|غادي يتبدل)",
+    "\\b(ma b9ach|ghaytbddel|ghadi ytbddel)\\b"
    ]
   },
   {
@@ -261,8 +330,13 @@
    "match": [
     "^if you\\b",
     "\\bfor (anyone|everyone|people) who\\b",
-    "\\byou specifically\\b"
+    "\\byou specifically\\b",
+    "^(إلا|الا|يلا) (كنتي|كنت|نتا|انت|عندك)",
+    "^ila (konti|kunti|nta|3ndk|3endek)\\b",
+    "(لكل واحد|لأي واحد|لاي واحد)",
+    "\\b(lkol|l ay|layi) wa7ed\\b"
    ]
   }
- ]
+ ],
+ "darija": "The patterns after the English ones in each match list read Moroccan Darija, in Arabic script and in Latin letters. They are vocabulary for the classifier, not evidence that a formula works in Darija."
 }

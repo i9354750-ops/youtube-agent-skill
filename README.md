@@ -44,7 +44,8 @@ rest works.
 
 Then spend ten minutes on [`templates/voice.md`](templates/voice.md). Copy it to
 `~/.claude/youtube/voice.md` and fill it in, or send Claude three of your own videos and say "write
-my voice.md from these". Every skill reads that file. It matters more here than anywhere else,
+my voice.md from these". Making videos in Darija? [`templates/voice.darija.md`](templates/voice.darija.md)
+is the same template written in Darija. Every skill reads that file. It matters more here than anywhere else,
 because you have to say the words out loud.
 
 ## The eleven
@@ -77,6 +78,8 @@ python3 skills/yt-retention/retention.py retention.csv         # where they left
 python3 skills/yt-viral/swipe.py collected.json --min 2.0      # outliers by own-channel multiple
 ```
 
+Tests, standard library only: `python3 -m unittest discover tests`.
+
 ## The fine print
 
 The part most packs leave out.
@@ -98,6 +101,17 @@ its views.
 
 **`/yt-viral` reads, it does not scrape.** Public listings only. It never logs in as you and never
 touches your credentials.
+
+**Darija is read, not calibrated.** The tools count Arabic-script (and other non-Latin) words
+correctly for length, brevity, duplication and retakes. `hookscore.py` and `title.py` also carry
+Moroccan Darija word lists, in Arabic script and in Latin letters (`3lach`, `dyalk`, `ghalta`), for
+ADDRESS, STAKES, CURIOSITY, filler and vague words. The 21 formulas in `hooks.json` carry Darija
+patterns too, so `/yt-script` and `/yt-viral` can name the formula of a Darija hook or title;
+`deadair.py` cuts Darija filler (`يعني`, `صافي`, `ya3ni`, `wakha`) and `chapters.py` ignores
+Darija function words. The weights were fitted on English hooks only,
+so on Darija the panel is a word check with English-tuned weights, nothing more. Other languages
+score the neutral baseline on those properties. Write numbers as digits (`3`, `30`): spelled-out
+Arabic numbers are not read as figures.
 
 **Tags barely matter** and this pack says so instead of selling you a tag generator.
 

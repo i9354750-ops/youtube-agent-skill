@@ -28,33 +28,69 @@ YOU = re.compile(r"\b(you|your|you're|youre|yourself)\b", re.I)
 STAKE = re.compile(r"\b(lose|lost|wasting|waste|quit|fail|broke|cost|risk|before|stop|never|die|dying|dead)\b", re.I)
 CURIOSITY = re.compile(r"\b(why|how|what|which|until|before|but|nobody|almost|except|reason|actually)\b", re.I)
 
-def words(t): return re.findall(r"[a-z0-9'%$.]+", t.lower())
+# \w, not a-z: a hook in Arabic script (or any non-Latin script) is words too, not zero of them.
+# Moroccan Darija, in Arabic script and in Latin letters (arabizi: 3 = ع, 7 = ح, 9 = ق, 2 = ء).
+# These are vocabulary, not calibration: the weights above were fitted on English hooks only.
+# Arabic words are matched at the start of a word with an optional attached prefix (و ف ب ل ك ال)
+# and any suffix, because Darija glues pronouns onto the end: خسر matches خسرتي and كتخسرو.
+# "بيكم" / "bikom" is left out of ADDRESS on purpose: it is mostly "مرحبا بيكم", the greeting.
+def _ar(*ws):
+    return r"(?<![^\W\d_])(?:[وفبلك]|ال)?(?:" + "|".join(ws) + ")"
+def _lat(*ws):
+    return r"\b(?:" + "|".join(ws) + r")\b"
+
+DJ_YOU = re.compile(_ar("نتا", "نتي", "انت", "نتوما", "انتوما", "ديالك", "ديالكم", "ليك", "ليكم",
+                        "عندك", "عندكم", "معاك", "معاكم") + "|" +
+                    _lat("nta", "nti", "ntia", "ntoma", "ntouma", "dyalk", "dyalek", "dyalkom",
+                         "dialk", "dialek", "dialkom", "lik", "likom", "3ndk", "3ndek", "3andek",
+                         "3ndkom", "m3ak", "m3akom"), re.I)
+DJ_STAKE = re.compile(_ar("خسر", "كتخسر", "غتخسر", "ضيع", "كتضيع", "ضاع", "غلط", "غلطة", "أخطاء",
+                          "اخطاء", "خطأ", "قبل ما", "عمرك", "عمركم", "حبس", "وقف", "فلس", "مات",
+                          "كتموت") + "|" +
+                      _lat("khsr", "khser", "khasser", "kat5ser", "katkhser", "dayya3", "daya3",
+                           "katdayya3", "da3", "ghalta", "ghlat", "ghalat", "a5ta2", "akhta2",
+                           "9bel ma", "qbel ma", "3omrk", "3omrek", "7bes", "w9ef", "wqef", "flles"), re.I)
+DJ_CURIOSITY = re.compile(_ar("علاش", "كيفاش", "شنو", "أشنو", "اشنو", "شنهو", "فين", "شكون", "حتى",
+                              "ولكن", "والو", "حتى واحد", "السر", "غير", "بلا ما") + "|" +
+                          _lat("3lach", "3lash", "3lech", "kifach", "kifash", "kifech", "chno",
+                               "achno", "chnou", "achnou", "fin", "chkoun", "chkon", "7ta",
+                               "walakin", "walaken", "walo", "walou", "7ta wa7ed", "ghir", "bla ma"),
+                          re.I)
+DJ_CLOSED = re.compile(_ar("حيت", "لأن", "لان", "باش") + "|" + _lat("7it", "7ite", "7int", "bach", "bash"), re.I)
+DJ_FILLER = {"يعني", "واش", "صافي", "اليوم", "الفيديو", "فيديو", "القناة", "مرحبا", "السلام", "أبوني",
+             "ya3ni", "safi", "lyoum", "lyouma", "salam", "mar7ba", "abonni", "abonne", "video",
+             "lvideo", "lchaine", "chaine"}
+DJ_VAGUE = {"خطير", "واعر", "رائع", "أحسن", "احسن", "كلشي", "سر", "khatir", "kha6ir", "wa3r", "wa3er",
+            "ra2i3", "a7san", "kolchi", "ser"}
+
+def words(t): return re.findall(r"[\w'%$.]+", t.lower())
 
 def specificity(t):
     w = words(t)
     if not w: return 0
     nums = len(CONCRETE.findall(t))
-    vague = sum(1 for x in w if x in VAGUE)
-    filler = sum(1 for x in w if x in FILLER)
+    vague = sum(1 for x in w if x in VAGUE or x in DJ_VAGUE)
+    filler = sum(1 for x in w if x in FILLER or x in DJ_FILLER)
     s = 34 + nums * 22 - vague * 16 - filler * 5
     # proper nouns that are not sentence-initial read as named things
     s += min(18, 6 * sum(1 for x in t.split()[1:] if x[:1].isupper()))
     return max(0, min(100, s))
 
 def address(t):
-    n = len(YOU.findall(t))
-    first = 30 if YOU.search(" ".join(t.split()[:6])) else 0
+    head = " ".join(t.split()[:6])
+    n = len(YOU.findall(t)) + len(DJ_YOU.findall(t))
+    first = 30 if YOU.search(head) or DJ_YOU.search(head) else 0
     return max(0, min(100, 26 + n * 20 + first))
 
 def stakes(t):
-    n = len(STAKE.findall(t))
+    n = len(STAKE.findall(t)) + len(DJ_STAKE.findall(t))
     return max(0, min(100, 22 + n * 26 + (14 if CONCRETE.search(t) else 0)))
 
 def curiosity(t):
-    n = len(CURIOSITY.findall(t))
-    q = 18 if t.strip().endswith("?") else 0
+    n = len(CURIOSITY.findall(t)) + len(DJ_CURIOSITY.findall(t))
+    q = 18 if t.strip().endswith(("?", "؟")) else 0
     # a hook that resolves itself has no gap left
-    closed = -18 if re.search(r"\b(because|so that|which means)\b", t, re.I) else 0
+    closed = -18 if re.search(r"\b(because|so that|which means)\b", t, re.I) or DJ_CLOSED.search(t) else 0
     return max(0, min(100, 24 + n * 17 + q + closed))
 
 def brevity(t):
