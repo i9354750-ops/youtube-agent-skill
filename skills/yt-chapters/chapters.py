@@ -21,6 +21,9 @@ STOP = set("the a an of for to in on and or is are was were be been with this th
            "you your i my we our they them he she but so if then than there here what which who how "
            "when where why not no yes do does did just really very like about into over out up down "
            "can could will would should have has had get got make made go going went one two".split())
+# Darija words of four letters or more that say nothing about the topic of a section.
+STOP |= set("ديال ديالي ديالك غادي هادشي داكشي اللي كاين كاينة دابا بزاف واخا حيت يعني علاش كيفاش "
+            "dyal dyali dyalk ghadi hadchi dakchi kayn kayna daba bzaf wakha ya3ni 3lach kifach".split())
 
 def keywords(text):
     return {w for w in re.findall(r"(?:[^\W\d_]|')+", text.lower()) if len(w) >= 4 and w not in STOP}

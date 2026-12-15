@@ -102,7 +102,10 @@ touches your credentials.
 **Darija is read, not calibrated.** The tools count Arabic-script (and other non-Latin) words
 correctly for length, brevity, duplication and retakes. `hookscore.py` and `title.py` also carry
 Moroccan Darija word lists, in Arabic script and in Latin letters (`3lach`, `dyalk`, `ghalta`), for
-ADDRESS, STAKES, CURIOSITY, filler and vague words. The weights were fitted on English hooks only,
+ADDRESS, STAKES, CURIOSITY, filler and vague words. The 21 formulas in `hooks.json` carry Darija
+patterns too, so `/yt-script` and `/yt-viral` can name the formula of a Darija hook or title;
+`deadair.py` cuts Darija filler (`يعني`, `صافي`, `ya3ni`, `wakha`) and `chapters.py` ignores
+Darija function words. The weights were fitted on English hooks only,
 so on Darija the panel is a word check with English-tuned weights, nothing more. Other languages
 score the neutral baseline on those properties. Write numbers as digits (`3`, `30`): spelled-out
 Arabic numbers are not read as figures.

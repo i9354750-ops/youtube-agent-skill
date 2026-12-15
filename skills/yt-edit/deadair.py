@@ -15,7 +15,10 @@ runtime you would land on, and you apply it in whatever editor you use. Nothing 
 import json, os, re, sys
 
 FILLER_ONLY = re.compile(r"^[\s,.-]*((um+|uh+|er+|ah+|so|okay|ok|right|yeah|like|anyway|basically|"
-                         r"actually|you know|i mean|let me see|hold on)[\s,.-]*)+$", re.I)
+                         r"actually|you know|i mean|let me see|hold on|"
+                         # Darija, Arabic script and Latin letters
+                         r"إيه+|ايه+|اه+|ممم+|يعني|صافي|واخا|إيوا|ايوا|إذن|اذن|"
+                         r"eh+|ya3ni|safi|wakha|iwa|ewa|yallah)[\s,.\-،]*)+$", re.I)
 
 def parse_ts(s):
     s = s.strip().replace(",", ".")
