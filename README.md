@@ -44,7 +44,8 @@ rest works.
 
 Then spend ten minutes on [`templates/voice.md`](templates/voice.md). Copy it to
 `~/.claude/youtube/voice.md` and fill it in, or send Claude three of your own videos and say "write
-my voice.md from these". Every skill reads that file. It matters more here than anywhere else,
+my voice.md from these". Making videos in Darija? [`templates/voice.darija.md`](templates/voice.darija.md)
+is the same template written in Darija. Every skill reads that file. It matters more here than anywhere else,
 because you have to say the words out loud.
 
 ## The eleven
@@ -76,6 +77,8 @@ python3 skills/yt-chapters/chapters.py transcript.srt          # validated chapt
 python3 skills/yt-retention/retention.py retention.csv         # where they left, and why
 python3 skills/yt-viral/swipe.py collected.json --min 2.0      # outliers by own-channel multiple
 ```
+
+Tests, standard library only: `python3 -m unittest discover tests`.
 
 ## The fine print
 
