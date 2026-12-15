@@ -99,10 +99,13 @@ its views.
 **`/yt-viral` reads, it does not scrape.** Public listings only. It never logs in as you and never
 touches your credentials.
 
-**Non-Latin scripts are counted, not understood.** The tools count Arabic-script (and other
-non-Latin) words correctly for length, brevity, duplication and retakes. The word lists behind
-ADDRESS, STAKES, CURIOSITY, filler and vague-word checks are still English only, so a Darija or
-Arabic hook scores the neutral baseline on those three properties instead of being judged on them.
+**Darija is read, not calibrated.** The tools count Arabic-script (and other non-Latin) words
+correctly for length, brevity, duplication and retakes. `hookscore.py` and `title.py` also carry
+Moroccan Darija word lists, in Arabic script and in Latin letters (`3lach`, `dyalk`, `ghalta`), for
+ADDRESS, STAKES, CURIOSITY, filler and vague words. The weights were fitted on English hooks only,
+so on Darija the panel is a word check with English-tuned weights, nothing more. Other languages
+score the neutral baseline on those properties. Write numbers as digits (`3`, `30`): spelled-out
+Arabic numbers are not read as figures.
 
 **Tags barely matter** and this pack says so instead of selling you a tag generator.
 

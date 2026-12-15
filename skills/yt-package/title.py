@@ -21,6 +21,13 @@ STOP = {"the","a","an","of","for","to","in","on","and","or","is","are","with","y
         "this","that","it","how","what","why"}
 
 # \w, not a-z: Arabic-script titles must count as words, or every one reads as "all filler".
+# Darija (Arabic script and arabizi): filler that should not lead a title, and empty superlatives.
+STOP |= {"ديال", "في", "ف", "على", "من", "و", "اللي", "هاد", "هادا", "هادي", "واحد", "شي", "مع",
+         "dyal", "dial", "f", "fi", "3la", "mn", "men", "w", "li", "lli", "had", "hada", "hadi", "chi",
+         "m3a"}
+VAGUE |= {"خطير", "واعر", "رائع", "أحسن", "احسن", "كلشي", "khatir", "wa3r", "wa3er", "ra2i3",
+          "a7san", "kolchi"}
+
 def words(t): return re.findall(r"[\w']+", t.lower())
 
 def check(title, thumb=None):
